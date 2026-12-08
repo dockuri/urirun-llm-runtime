@@ -41,7 +41,8 @@
           "lib/**",
           "packages/**",
           "test/**",
-          "tests/**"
+          "tests/**",
+          "urirun_llm_runtime/**"
         ]
       },
       "governance": {
