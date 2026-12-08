@@ -19,8 +19,19 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from importlib import metadata
 from pathlib import Path
 from typing import Any
+
+
+def _package_version() -> str:
+    try:
+        return metadata.version("urirun-llm-runtime")
+    except metadata.PackageNotFoundError:
+        version_file = Path(__file__).resolve().parents[1] / "VERSION"
+        if version_file.is_file():
+            return version_file.read_text(encoding="utf-8").strip()
+        return "0.0.0+local"
 
 
 def _read_source(location: str) -> str:
@@ -99,6 +110,12 @@ def _cmd_prompt(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="urirun-llm", description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {_package_version()}",
+    )
     parser.add_argument("--node", default=None, help="Node base URL (default: $URIRUN_NODE_URL or http://localhost:8765)")
     parser.add_argument("--timeout", type=int, default=60, help="HTTP timeout in seconds (default: 60)")
     sub = parser.add_subparsers(dest="command", required=True)
