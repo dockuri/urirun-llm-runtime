@@ -1,0 +1,168 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/doctor/query/report",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/doctor/query/report"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/env/query/profile",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/env/query/profile"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/input/command/type",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/input/command/type"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/task/command/run",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/task/command/run"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/ui/command/type-verified",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/ui/command/type-verified"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/ui/query/verify",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/ui/query/verify"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/window/command/maximize",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/window/command/maximize"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "kvm://host/window/query/list",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "kvm://host/window/query/list"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "markpact://local/run",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "markpact://local/run"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "marksync://sync-server/push",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "marksync://sync-server/push"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "router://host/plan/query/diagnose",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "router://host/plan/query/diagnose"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "twin://host/environment/query/profile",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "twin://host/environment/query/profile"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "urifix://host/chain/query/diagnose",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "urifix://host/chain/query/diagnose"
+    },
+    {
+      "content_sha256": "sha256:6008e78929ad6f7a4675c2a7d082f0886c45407ae2f72e1c34f083a28500881f",
+      "effects": [
+        "read"
+      ],
+      "id": "work://dashboard/ticket/command/create",
+      "source_id": "ROUTE_CATALOG",
+      "source_kind": "uri-function",
+      "source_path": "docs/llm/route_catalog.yaml",
+      "uri": "work://dashboard/ticket/command/create"
+    }
+  ],
+  "entry_count": 14,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "ROUTE_CATALOG_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/registry/route-catalog.registry.policy",
+  "spec_sha256": "sha256:f9dac86d13cd03f0f5bc5b04c3f5cb6fcbb4a3a95ac57bca299426d9ef4f9781",
+  "target_schema": "wellmanifest.mcp/registry/v1",
+  "ttl": null
+}

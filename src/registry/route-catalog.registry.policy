@@ -1,0 +1,31 @@
+DOCUMENT URIRUN_LLM_RUNTIME_ROUTE_CATALOG
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for docs/llm/route_catalog.yaml"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE ROUTE_CATALOG
+  KIND = "uri-function"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "routes.*"
+  ROOTS = ["docs/llm/route_catalog.yaml"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION ROUTE_CATALOG_V1
+  SCHEMA = "wellmanifest.mcp/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "src/registry/generated/route-catalog.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["uri"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-ROUTE-001 TYPE REQUIRED
+WHEN ENTRY.URI != ""
+DO INCLUDE TARGET = ROUTE_CATALOG_V1

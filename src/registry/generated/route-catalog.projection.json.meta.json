@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:3a0e87f76378e29856f21d8ae33302b2738e9dfb146a42663ab93d25cfd47d8b",
+  "entryCount": 14,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:11e8df2f0eeb0528fe6e94024aa8ec94a7279f6ba6722c50666dbad112b61817",
+      "format": "toon@1",
+      "path": "src/registry/generated/route-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "ROUTE_CATALOG_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:688fcf53f3499be2d51d15f0eb91e75a987c031beb2c92d260a6b106eae2e80f",
+  "source": "src/registry/route-catalog.registry.policy",
+  "specSha256": "sha256:f9dac86d13cd03f0f5bc5b04c3f5cb6fcbb4a3a95ac57bca299426d9ef4f9781",
+  "target": "src/registry/generated/route-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.mcp/registry/v1"
+}

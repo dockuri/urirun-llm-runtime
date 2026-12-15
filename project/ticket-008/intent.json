@@ -1,0 +1,90 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-008",
+  "summary": "Adopt wellmanifest/registry Policy DSL v1.1 compilation for route_catalog.yaml (PLF-35599)",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-008/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/registry/generated/route-catalog.projection.json",
+    "src/registry/generated/route-catalog.projection.json.meta.json",
+    "src/registry/generated/route-catalog.toon",
+    "src/registry/route-catalog.registry.policy",
+    "tests/test_route_catalog_registry_dsl.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "70f1e8391c778c6b62ed23d038dfc7d92b7632f6",
+    "outcome": "Adopt wellmanifest/registry Policy DSL v1.1 compilation for docs/llm/route_catalog.yaml (14 routes) via route-catalog.registry.policy, generated projection/sidecar/toon, and dependency-free verification tests (PLF-35599).",
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 5,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "Modifying route definitions in docs/llm/route_catalog.yaml or CLI source code."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Compile declarative Policy DSL v1.1 specification src/registry/route-catalog.registry.policy into src/registry/generated/route-catalog.projection.json (+ .meta.json + .toon) and verify in tests/test_route_catalog_registry_dsl.py.",
+      "components": [
+        {
+          "name": "route-catalog-registry-dsl",
+          "paths": [
+            "src/registry/route-catalog.registry.policy",
+            "src/registry/generated/route-catalog.projection.json",
+            "src/registry/generated/route-catalog.projection.json.meta.json",
+            "src/registry/generated/route-catalog.toon",
+            "tests/test_route_catalog_registry_dsl.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit to remove the Policy DSL specification, generated artifacts, and test."
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONPATH=../wellmanifest/registry/src python3 -m wellmanifest_registry.cli validate src/registry/route-catalog.registry.policy",
+          "PYTHONPATH=../wellmanifest/registry/src python3 -m wellmanifest_registry.cli check --root . src/registry/route-catalog.registry.policy",
+          "PYTHONPATH=../wellmanifest/registry/src python3 -m wellmanifest_registry.cli verify --root . --spec src/registry/route-catalog.registry.policy src/registry/generated/route-catalog.projection.json"
+        ],
+        "evidence": "Policy DSL validates, compiles 14 routes, and passes check/verify."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m pytest tests/test_route_catalog_registry_dsl.py -v",
+          "./project/governance-check.sh --base origin/main",
+          "wellman check"
+        ],
+        "evidence": "Verification tests pass, GOV-PASS emits 0 errors, and wellman check passes with 0 errors."
+      }
+    ]
+  }
+}
