@@ -1,0 +1,16 @@
+# wellmanifest.registry/toon@1 projection=ROUTE_CATALOG_V1 schema=wellmanifest.mcp/registry/v1
+entries[14]{id,uri,source_kind,effects}:
+  kvm://host/doctor/query/report,kvm://host/doctor/query/report,uri-function,read
+  kvm://host/env/query/profile,kvm://host/env/query/profile,uri-function,read
+  kvm://host/input/command/type,kvm://host/input/command/type,uri-function,read
+  kvm://host/task/command/run,kvm://host/task/command/run,uri-function,read
+  kvm://host/ui/command/type-verified,kvm://host/ui/command/type-verified,uri-function,read
+  kvm://host/ui/query/verify,kvm://host/ui/query/verify,uri-function,read
+  kvm://host/window/command/maximize,kvm://host/window/command/maximize,uri-function,read
+  kvm://host/window/query/list,kvm://host/window/query/list,uri-function,read
+  markpact://local/run,markpact://local/run,uri-function,read
+  marksync://sync-server/push,marksync://sync-server/push,uri-function,read
+  router://host/plan/query/diagnose,router://host/plan/query/diagnose,uri-function,read
+  twin://host/environment/query/profile,twin://host/environment/query/profile,uri-function,read
+  urifix://host/chain/query/diagnose,urifix://host/chain/query/diagnose,uri-function,read
+  work://dashboard/ticket/command/create,work://dashboard/ticket/command/create,uri-function,read
