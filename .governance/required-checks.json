@@ -1,5 +1,5 @@
 {
-  "repository": "dockuri/urirun-llm-runtime",
+  "repository": "if-uri/urirun-llm-runtime",
   "requiredChecks": [
     {
       "name": "Lint (ruff)",

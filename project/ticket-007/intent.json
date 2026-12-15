@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Align required-checks repository with if-uri/urirun-llm-runtime (PLF-35599 prereq)",
+  "workstream": "governance",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-007/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/required-checks.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "7b514c7715cbacfe88e51cae2f10a26c1d3d41df",
+    "outcome": "Align .governance/required-checks.json repository with if-uri/urirun-llm-runtime so GOV-SYNC-001 passes (prerequisite for PLF-35599).",
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "Modifying application source files or docs/llm/route_catalog.yaml."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update repository slug in .governance/required-checks.json from dockuri/urirun-llm-runtime to if-uri/urirun-llm-runtime.",
+      "components": [
+        {
+          "name": "governance-required-checks",
+          "paths": [
+            ".governance/required-checks.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit to restore the previous .governance/required-checks.json value."
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main",
+          "wellman check"
+        ],
+        "evidence": "GOV-PASS (0 errors) and zero wellman errors."
+      }
+    ]
+  }
+}
