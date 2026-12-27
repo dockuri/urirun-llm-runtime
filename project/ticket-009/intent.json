@@ -1,0 +1,34 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Resolve duplicate package.json and pyproject.toml ownership",
+  "workstream": "governance",
+  "classification": {"kind": "SERVICE", "priority": "P2", "origin": "health"},
+  "allowedPaths": ["project/ticket-009/**", "TODO.md", "project/TICKETS.md", ".governance/manifest.json", ".governance/required-checks.json"],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "723bab0f28daa93e91ec5e1444a21a996890e162",
+    "targetBranch": "main",
+    "outcome": "Remove duplicate package.json and pyproject.toml from governance.ownedPaths and align required-checks.json repository with dockuri/urirun-llm-runtime to unblock wellmanifest/new-project 0.20.165 adoption.",
+    "nonGoals": ["Change runtime code or dependencies", "Modify NEW_PROJECT_RUNTIME_SHA"],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {"maxImplementationFiles": 2, "maxAffectedComponents": 1, "maxPublicInterfaceChanges": 0, "maxRuntimeDependencies": 0},
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep package.json and pyproject.toml exclusively in coordination.workstreams.integration.ownedPaths and match canonical GitHub repository name dockuri/urirun-llm-runtime.",
+      "components": [{"name": "governance-manifest", "paths": [".governance/manifest.json", ".governance/required-checks.json"]}],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {"impact": "none", "states": [], "evidence": []},
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [{"criterion": "AC-01", "commands": ["./project/governance-check.sh --actor ci"], "evidence": "Exclusive integration ownership and canonical repository identity."}]
+  }
+}
